@@ -79,6 +79,6 @@ body:
       label: 自查确认
       options:
         - label: 我已确认使用的是最新版本，并重启游戏后重新测试
-          required: false
+          required: true
         - label: 我已检查问题是否与 Settings.xml 中被修改过的参数有关
-          required: false
+          required: true
