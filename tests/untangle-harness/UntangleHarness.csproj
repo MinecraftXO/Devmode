@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <AssemblyName>untangle-harness</AssemblyName>
+    <RootNamespace>UntangleHarness</RootNamespace>
+    <EnableDefaultCompileItems>true</EnableDefaultCompileItems>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 直接编译模组里的纯计算源文件，保证测的就是"要上线的那个实现"。 -->
+    <Compile Include="..\..\src\LevelUntangler.cs" />
+    <Compile Include="..\..\src\PlanetRange.cs" />
+  </ItemGroup>
+</Project>

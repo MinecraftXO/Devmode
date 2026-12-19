@@ -1,0 +1,32 @@
+devmode
+Copyright 2026 可可味的面条 (miden123)
+
+This product is licensed under the Apache License, Version 2.0.
+See the LICENSE file for the full license text.
+
+--------------------------------------------------------------------------------
+Third-party attribution
+--------------------------------------------------------------------------------
+
+This product includes software developed at
+qwertycxz/ADOFAI-2PlanetsTo3Planets
+https://github.com/qwertycxz/ADOFAI-2PlanetsTo3Planets
+Copyright qwertycxz, licensed under the Apache License, Version 2.0.
+
+src/PlanetConverter.cs is a C# port of that project's planet-count conversion
+algorithm (planetamountconvert.py). The ported file has been MODIFIED:
+
+  - rewritten in C# targeting .NET Framework 4.x / Unity, instead of Python;
+  - generalized from the fixed 2<->3 conversion to arbitrary planet counts (2..8);
+  - inserts SetSpeed(bpmMultiplier = old/new) and MultiPlanet at every
+    planet-count change, including planet changes that were already present
+    in the level, so that tempo stays intact across the whole chart;
+  - scales additional multiplier fields beyond the reference implementation
+    (angleOffset, holdMidSoundDelay);
+  - deliberately does NOT scale RepeatEvents.repetitions, which the reference
+    implementation did scale, producing 1/rate too few repeated events;
+  - snaps converted angles back to the game's grid and avoids degenerate
+    turnarounds (2-beat full spins).
+
+The referenced project has no NOTICE file of its own; only the copyright and
+license statements above apply.

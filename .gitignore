@@ -1,0 +1,50 @@
+# ===== 构建产物 =====
+bin/
+obj/
+dist/
+.pack*/
+*_errors.txt
+*.user
+*.suo
+*.cache
+
+# ===== 反编译产物（含游戏 / Unity 版权代码，勿入库）=====
+.decompile/
+.decompile_all/
+__tmp_decomp/
+_ue_bepinspect/
+_ue_decompiled/
+_ue_inspect/
+_ue_official2/
+_ue_source/
+_ue_source_official.zip
+_asm_decomp_*.cs
+_umm_decomp.cs
+Main_decompiled.cs
+*_decompiled.cs
+_ilspy_err.txt
+_umm_err.txt
+
+# ===== 构建日志 / 临时文件 =====
+.tmp_*
+*.log
+*.tmp
+*_log.txt
+build_out*.txt
+check_*.txt
+tail_*.txt
+
+# ===== 录屏抽帧临时目录（本轮诊断用，不入库）=====
+_vid_frames*/
+
+# ===== 文档备份（v2.50.103 起源在 docs/更新说明.md，已入库；这里只放历史另存）=====
+_dist_backup/
+
+# ===== tools：只保留可复现的分析脚本 =====
+tools/*
+!tools/*.py
+!tools/*.md
+
+# ===== 本机工作数据（含本机绝对路径，不入库）=====
+.workbuddy/
+devmode_v2.33.0/

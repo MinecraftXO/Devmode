@@ -1,0 +1,84 @@
+name: 🐛 Bug 报告
+description: 报告模组在运行、换算或编辑时出现的异常问题
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢反馈！请尽量填写完整信息，这会极大帮助我们定位问题。
+        **提交前请确认**：你已经阅读了 README 中「为什么部分官谱不能直接打开」等常见说明。
+
+  - type: input
+    id: mod-version
+    attributes:
+      label: 模组版本
+      description: 你使用的 devmode 版本号（如 v2.50.74）
+      placeholder: "v2.50.xx"
+    validations:
+      required: true
+
+  - type: input
+    id: game-version
+    attributes:
+      label: 游戏 & UMM 版本
+      description: 《冰与火之舞》版本与 Unity Mod Manager 版本
+      placeholder: "游戏 3.4.1 / UMM 0.32.5"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 问题所属功能
+      description: 这个问题主要出现在哪个功能模块？
+      options:
+        - 球数互转（2↔3↔4…）
+        - 运镜（跟球 / 堆叠 / 白闪降档 / 缓动）
+        - 轨道淡出淡入 / 聚合
+        - 官谱提取 / 编辑副本
+        - 岛屿管理器
+        - 网格编辑器（按 M 进入）
+        - 轨道颜色 / 位置轨道 / 装饰
+        - 面板 UI / 快捷键（F8/F9/Ctrl+F12）
+        - 其它
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: 问题现象与复现步骤
+      description: 请描述实际发生了什么、期望是什么，以及如何一步步复现。
+      placeholder: |
+        1. 打开……关卡
+        2. 点击……按钮
+        3. 看到……（附上截图/录屏更好）
+        4. 期望应该是……
+    validations:
+      required: true
+
+  - type: input
+    id: level-info
+    attributes:
+      label: 相关关卡
+      description: 关卡名 / 创意工坊 ID / 官谱代号（如 CI-X、RJ-X），如适用
+      placeholder: "例如：Oyasmy (3530458498) / CI-X"
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志片段
+      description: 请贴出 `Player.log` 中与 `[devmode]` 相关的关键日志行（特别是换算报告、异常堆栈）。
+      render: text
+      placeholder: "粘贴 [devmode] 相关日志……"
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 自查确认
+      options:
+        - label: 我已确认使用的是最新版本，并重启游戏后重新测试
+          required: false
+        - label: 我已检查问题是否与 Settings.xml 中被修改过的参数有关
+          required: false
