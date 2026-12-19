@@ -377,3 +377,5 @@ RJ-X、MN-X 和一批特殊官谱不是由通用 `scnGame` 加载，而是各自
 # Devmode
 一个冰与火之舞的游戏辅助MOD
 >>>>>>> eb448f6d109e5c87e1dc4bb4368b77c8d0d90810
+
+对啦，这是从gitcode转载的哦！原项目地址https://gitcode.com/miden123/devmode/，已经得原作者同意
