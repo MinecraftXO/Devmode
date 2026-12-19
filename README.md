@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # devmode
 
 作者：可可味的面条
@@ -372,3 +373,7 @@ RJ-X、MN-X 和一批特殊官谱不是由通用 `scnGame` 加载，而是各自
      106 项塞进一个原生页签太长。只改 `GameSettingsIntegration.Items`：从 106 项缩到 9 项——`开启 isDev`、`不死模式 (noFail)`、`开启 Debug`、`修改右上角游戏标题`、`游戏标题文本`、`解除帧率限制`、`允许编辑普通官谱`、`提取后再开一遍`、`保存设置到 Settings.xml`。其余 97 项（玩法覆盖、球外观、可访问性、判定、三球换算/运镜/隐藏装饰、更新探针、事件覆盖率等）**全部保留在 Ctrl+F12 面板**，`RunAction` 的动作实现一行未删；补丁、前缀拦截、字体本地化、原生 InputField、Action 居中、箭头缩放均不回退。校验 `tools/_verify25117.py`。
 152. **原生设置页箭头点不了**（v2.50.118，用户截图红框反馈）
      根因两条：①原生 `PauseSettingButton.SetFocus(false)` 只给当前选中行显示箭头，我们 `Instantiate` 后没调，结果所有行箭头常亮、看着都能点；②原生 `SettingsMenu.SelectTab` 不自动选行，而 `UpdateSelectedSetting` 在 `selectedIndex<0` 时直接 return（从别的页签切来还会残留旧索引）⇒ 点击被跳过或改到别的行。修：注入每行后 `SetFocus(false)`，进 devmode 页时 `Select(0,true)` 强制选中首行；Prefix 拦到点击时写诊断日志。同次日志还有 `文本输入框挂载失败 GameTitleText：NullReferenceException`——`Text` 本身是 `Graphic`，同 GameObject 加 `Image` 失败返回 null ⇒ 改为直接拿 `valueLabel` 当 `targetGraphic` 并打开 `raycastTarget`。校验 `tools/_verify25118.py`。
+=======
+# Devmode
+一个冰与火之舞的游戏辅助MOD
+>>>>>>> eb448f6d109e5c87e1dc4bb4368b77c8d0d90810
